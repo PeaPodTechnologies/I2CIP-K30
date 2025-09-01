@@ -5,6 +5,10 @@ using namespace I2CIP;
 I2CIP_DEVICE_INIT_STATIC_ID(K30);
 I2CIP_INPUT_INIT_RESET(K30, uint16_t, 0, void*, nullptr);
 
+void K30::parseJSONArgs(I2CIP::i2cip_args_io_t& argsDest, JsonVariant argsA, JsonVariant argsS, JsonVariant argsB) { } // No args
+
+void K30::deleteArgs(I2CIP::i2cip_args_io_t& args) { } // No args
+
 K30::K30(i2cip_fqa_t fqa, const i2cip_id_t& id) : I2CIP::Device(fqa, id), I2CIP::InputInterface<uint16_t, void*>((I2CIP::Device*)this) { }
 
 i2cip_errorlevel_t K30::get(uint16_t& dest, void* const& args) {
