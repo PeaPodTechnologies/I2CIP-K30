@@ -17,10 +17,6 @@ i2cip_errorlevel_t K30::get(uint16_t& dest, void* const& args) {
   //   return I2CIP_ERR_SOFT;
   // }
 
-  // #ifdef WIIPOD_K30_DELAY
-  //   delay(WIIPOD_K30_DELAY);
-  // #endif
-
   #ifdef I2CIP_DEBUG_SERIAL
     DEBUG_DELAY();
     I2CIP_DEBUG_SERIAL.print(F("K30 Init... "));
@@ -46,14 +42,12 @@ i2cip_errorlevel_t K30::get(uint16_t& dest, void* const& args) {
   i2cip_errorlevel_t errlev = write(tx, len, false); // NO BUS SETTING
   I2CIP_ERR_BREAK(errlev);
 
+  delay(I2CIP_K30_DELAY);
+
   #ifdef I2CIP_DEBUG_SERIAL
     DEBUG_DELAY();
     I2CIP_DEBUG_SERIAL.print(F("Read... "));
     DEBUG_DELAY();
-  #endif
-
-  #ifdef WIIPOD_K30_DELAY
-    delay(WIIPOD_K30_DELAY);
   #endif
 
   // Request reading
