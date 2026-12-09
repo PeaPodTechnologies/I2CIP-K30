@@ -17,11 +17,11 @@ i2cip_errorlevel_t K30::get(uint16_t& dest, void* const& args) {
   //   return I2CIP_ERR_SOFT;
   // }
 
-  #ifdef I2CIP_DEBUG_SERIAL
-    DEBUG_DELAY();
-    I2CIP_DEBUG_SERIAL.print(F("K30 Init... "));
-    DEBUG_DELAY();
-  #endif
+  // #ifdef I2CIP_DEBUG_SERIAL
+  //   DEBUG_DELAY();
+  //   I2CIP_DEBUG_SERIAL.print(F("K30 Init... "));
+  //   DEBUG_DELAY();
+  // #endif
   size_t len = 4;
   uint8_t tx[len] = {
     0x22, // Read Ram (2), 2 Bytes
@@ -44,11 +44,11 @@ i2cip_errorlevel_t K30::get(uint16_t& dest, void* const& args) {
 
   delay(I2CIP_K30_DELAY);
 
-  #ifdef I2CIP_DEBUG_SERIAL
-    DEBUG_DELAY();
-    I2CIP_DEBUG_SERIAL.print(F("Read... "));
-    DEBUG_DELAY();
-  #endif
+  // #ifdef I2CIP_DEBUG_SERIAL
+  //   DEBUG_DELAY();
+  //   I2CIP_DEBUG_SERIAL.print(F("Read... "));
+  //   DEBUG_DELAY();
+  // #endif
 
   // Request reading
   size_t i = 4; uint8_t rx[i] = { 0 };
@@ -61,37 +61,37 @@ i2cip_errorlevel_t K30::get(uint16_t& dest, void* const& args) {
 
   uint8_t checksum = rx[0] + rx[1] + rx[2];
 
-  #ifdef I2CIP_DEBUG_SERIAL
-    DEBUG_DELAY();
-    I2CIP_DEBUG_SERIAL.print(F("RX: ["));
-    for (size_t j = 0; j < i; j++) {
-      I2CIP_DEBUG_SERIAL.print(rx[j], HEX);
-      I2CIP_DEBUG_SERIAL.print(F(" "));
-      if(i - j != 1) { I2CIP_DEBUG_SERIAL.print(F(", ")); }
-    }
-    I2CIP_DEBUG_SERIAL.print(F("], Checksum: "));
-    I2CIP_DEBUG_SERIAL.print(rx[0], HEX);
-    I2CIP_DEBUG_SERIAL.print(F(" + "));
-    I2CIP_DEBUG_SERIAL.print(rx[1], HEX);
-    I2CIP_DEBUG_SERIAL.print(F(" + "));
-    I2CIP_DEBUG_SERIAL.print(rx[2], HEX);
-    I2CIP_DEBUG_SERIAL.print(F(" -> "));
-    I2CIP_DEBUG_SERIAL.print(checksum, HEX);
-  #endif
+  // #ifdef I2CIP_DEBUG_SERIAL
+  //   DEBUG_DELAY();
+  //   I2CIP_DEBUG_SERIAL.print(F("RX: ["));
+  //   for (size_t j = 0; j < i; j++) {
+  //     I2CIP_DEBUG_SERIAL.print(rx[j], HEX);
+  //     I2CIP_DEBUG_SERIAL.print(F(" "));
+  //     if(i - j != 1) { I2CIP_DEBUG_SERIAL.print(F(", ")); }
+  //   }
+  //   I2CIP_DEBUG_SERIAL.print(F("], Checksum: "));
+  //   I2CIP_DEBUG_SERIAL.print(rx[0], HEX);
+  //   I2CIP_DEBUG_SERIAL.print(F(" + "));
+  //   I2CIP_DEBUG_SERIAL.print(rx[1], HEX);
+  //   I2CIP_DEBUG_SERIAL.print(F(" + "));
+  //   I2CIP_DEBUG_SERIAL.print(rx[2], HEX);
+  //   I2CIP_DEBUG_SERIAL.print(F(" -> "));
+  //   I2CIP_DEBUG_SERIAL.print(checksum, HEX);
+  // #endif
   
   if (checksum == rx[3]) {
-    #ifdef I2CIP_DEBUG_SERIAL
-      I2CIP_DEBUG_SERIAL.print(F(" == "));
-      I2CIP_DEBUG_SERIAL.println(rx[3], HEX);
-      DEBUG_DELAY();
-    #endif
+    // #ifdef I2CIP_DEBUG_SERIAL
+    //   I2CIP_DEBUG_SERIAL.print(F(" == "));
+    //   I2CIP_DEBUG_SERIAL.println(rx[3], HEX);
+    //   DEBUG_DELAY();
+    // #endif
     dest = ((uint16_t)rx[1] << 8) + rx[2];
   } else {
-    #ifdef I2CIP_DEBUG_SERIAL
-      I2CIP_DEBUG_SERIAL.print(F(" != "));
-      I2CIP_DEBUG_SERIAL.println(rx[3], HEX);
-      DEBUG_DELAY();
-    #endif
+    // #ifdef I2CIP_DEBUG_SERIAL
+    //   I2CIP_DEBUG_SERIAL.print(F(" != "));
+    //   I2CIP_DEBUG_SERIAL.println(rx[3], HEX);
+    //   DEBUG_DELAY();
+    // #endif
     errlev = I2CIP_ERR_SOFT;
   }
 
